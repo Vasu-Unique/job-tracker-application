@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+
+/*
+ * Trackly design tokens. Every colour, radius, shadow and motion value in the app comes from
+ * this block. See docs/DESIGN_SYSTEM.md for how each one is meant to be used.
+ */
+@theme {
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale: page 26, section 17, body 14, label 13, caption 12 */
+  --text-page: 1.625rem;
+  --text-page--line-height: 1.2;
+  --text-page--letter-spacing: -0.02em;
+  --text-figure: 2rem;
+  --text-figure--line-height: 1.1;
+  --text-figure--letter-spacing: -0.03em;
+  --text-section: 1.0625rem;
+  --text-section--line-height: 1.35;
+  --text-section--letter-spacing: -0.01em;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.4;
+
+  /* Surfaces */
+  --color-canvas: #f6f6f8;
+  --color-surface: #ffffff;
+  --color-subtle: #f8f8fa;
+  --color-hover: #f1f1f5;
+
+  /* Ink */
+  --color-ink: #1b1b22;
+  --color-ink-soft: #46464f;
+  --color-ink-muted: #686873;
+
+  /* Lines */
+  --color-line: #e9e9ee;
+  --color-line-strong: #d8d8e0;
+
+  /* Primary action */
+  --color-primary: #4a45e0;
+  --color-primary-hover: #3b36c4;
+  --color-primary-soft: #eeedfd;
+  --color-primary-wash: #f4f3ff;
+
+  /* "Now" accent: today, due, overdue emphasis. Never a button. */
+  --color-now: #bd4210;
+  --color-now-soft: #fef0e8;
+
+  /* Status tones: text + fill pairs, all at least 4.5:1 */
+  --color-green: #1a7044;
+  --color-green-soft: #e5f6ec;
+  --color-amber: #855300;
+  --color-amber-soft: #fdf3d7;
+  --color-red: #b42a22;
+  --color-red-soft: #fdecea;
+  --color-blue: #255db0;
+  --color-blue-soft: #e8f1fd;
+  --color-teal: #0c6a70;
+  --color-teal-soft: #e1f4f4;
+
+  /* Radii: control 10, card 16, overlay 24 */
+  --radius-chip: 6px;
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-overlay: 24px;
+
+  --shadow-control: 0 1px 2px rgb(27 27 34 / 0.05);
+  --shadow-lift: 0 6px 18px -6px rgb(27 27 34 / 0.16);
+  --shadow-menu: 0 12px 32px -8px rgb(27 27 34 / 0.18), 0 2px 6px rgb(27 27 34 / 0.05);
+  --shadow-overlay: 0 32px 72px -16px rgb(27 27 34 / 0.34);
+
+  --animate-fade: fade 140ms ease-out;
+  --animate-rise: rise 180ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  --animate-from-right: from-right 240ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  --animate-from-left: from-left 220ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes rise { from { opacity: 0; translate: 0 10px; } }
+  @keyframes from-right { from { translate: 32px 0; opacity: 0; } }
+  @keyframes from-left { from { translate: -100% 0; } }
+}
+
+/* The lavender wash with fine crossing lines used on overlay headers and the link hero. */
+@utility bg-wash {
+  background-color: var(--color-primary-wash);
+  background-image:
+    linear-gradient(to bottom, transparent 20%, var(--color-surface)),
+    repeating-linear-gradient(118deg, rgb(74 69 224 / 0.08) 0 1px, transparent 1px 84px),
+    repeating-linear-gradient(24deg, rgb(74 69 224 / 0.06) 0 1px, transparent 1px 72px),
+    linear-gradient(100deg, #e3e6fd, #ece4fd);
+}
+
+@layer base {
+  * { border-color: var(--color-line); }
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+  html, body, #root { height: 100%; }
+  body { @apply bg-canvas text-ink font-sans text-sm antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  button:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  ::selection { background: #d9d7fb; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
